@@ -21,3 +21,12 @@ python fast_rnd.py --original data/stereo-capture --development data/neural-test
 ```
 
 재실행에서는 각도·상태를 비교하고, 지연은 실행 장치의 별도 측정값으로 취급한다. 확인 위치 17–21은 새 문턱이나 모델을 선택할 때 사용하지 않는다.
+
+## 심사 대응 검증
+
+`audit/results/`에는 동결 로그 재계산과 별도 개발 재생·합성 진단의 결과가 있다. `audit_metrics.json`은 6,912개의 PNG를 manifest의 SHA-256과 대조하고, 최종 예측 36,800개에서 제한·보류 비용 지표, 일반 MAE, 복구 구간과 짝지은 구간을 계산한다. `audit_geometry.json`의 합성 3차원 대응점과 개발 위치 실험은 기존 최종 시험과 구분한다.
+
+```powershell
+python audit/audit_metrics.py --root . --out audit_metrics.json
+python audit/audit_geometry.py --root . --out audit_geometry.json
+```
