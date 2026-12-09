@@ -1,0 +1,91 @@
+{
+  "renderer": "AirSimNH DemoMapOptimized",
+  "version": 1,
+  "file_format": "Scene PNG stereo in one simGetImages call",
+  "cameras": [
+    "2",
+    "1"
+  ],
+  "fov_x_deg": 90.0,
+  "baseline_m": 0.25,
+  "site_offsets_m": [
+    -18,
+    -8,
+    80,
+    91,
+    102
+  ],
+  "site_splits": [
+    "neural_test",
+    "neural_test",
+    "neural_test",
+    "neural_test",
+    "neural_test"
+  ],
+  "motion_protocol": {
+    "straight": [
+      0.0,
+      0.0
+    ],
+    "yaw_left": [
+      -1.25,
+      0.0
+    ],
+    "yaw_right": [
+      1.25,
+      0.0
+    ],
+    "lateral_left": [
+      0.0,
+      -0.17
+    ],
+    "lateral_right": [
+      0.0,
+      0.17
+    ],
+    "mixed_left": [
+      -1.05,
+      0.15
+    ],
+    "mixed_right": [
+      1.05,
+      -0.15
+    ],
+    "reversal": [
+      1.2,
+      0.0
+    ]
+  },
+  "episodes": 40,
+  "frames_per_episode": 24,
+  "vehicle_dynamics": false,
+  "confirmation": false,
+  "evaluation": true,
+  "onset_frames": [
+    4,
+    6,
+    8,
+    10,
+    12
+  ],
+  "yaw_multipliers": [
+    0.64,
+    0.87,
+    1.07,
+    1.24,
+    1.46
+  ],
+  "fwd_m_per_frame": [
+    0.18,
+    0.22,
+    0.27,
+    0.32
+  ],
+  "turn_lengths": [
+    8,
+    9,
+    10,
+    11
+  ],
+  "pairs": 960
+}
