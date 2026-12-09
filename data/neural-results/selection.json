@@ -1,0 +1,75 @@
+{
+  "selected": "learned_residual",
+  "model_runs": {
+    "dense_cnn_gru": {
+      "selected": 771,
+      "validation_mae": 0.026729604229331017,
+      "episodes": 32,
+      "parameters": 14101,
+      "seeds": {
+        "771": 0.026729604229331017,
+        "829": 0.026869287714362144
+      }
+    },
+    "learned_weights": {
+      "selected": 771,
+      "validation_mae": 0.06842507421970367,
+      "episodes": 32,
+      "parameters": 465,
+      "seeds": {
+        "771": 0.06842507421970367,
+        "829": 0.07000356167554855
+      }
+    },
+    "learned_residual": {
+      "selected": 829,
+      "validation_mae": 0.06093435734510422,
+      "episodes": 32,
+      "parameters": 482,
+      "seeds": {
+        "771": 0.06453029811382294,
+        "829": 0.06093435734510422
+      }
+    }
+  },
+  "validation": {
+    "dense_median": {
+      "macro_f1": 0.9551749365779585,
+      "penalized_mae": 0.13029266847352203,
+      "threshold": 0.27
+    },
+    "dense_cnn_gru": {
+      "macro_f1": 0.9917956796280969,
+      "penalized_mae": 0.04365114046784089,
+      "threshold": 0.72
+    },
+    "sparse_median": {
+      "macro_f1": 0.9917956796280969,
+      "penalized_mae": 0.12221537711984105,
+      "threshold": 0.72
+    },
+    "planar": {
+      "macro_f1": 0.9904267360395513,
+      "penalized_mae": 0.09864287630654751,
+      "threshold": 0.54
+    },
+    "learned_weights": {
+      "macro_f1": 0.9917956796280969,
+      "penalized_mae": 0.08122090473025963,
+      "threshold": 0.54
+    },
+    "learned_residual": {
+      "macro_f1": 0.9917956796280969,
+      "penalized_mae": 0.07436616726926903,
+      "threshold": 0.72
+    }
+  },
+  "thresholds": {
+    "dense_median": 0.27,
+    "dense_cnn_gru": 0.72,
+    "sparse_median": 0.72,
+    "planar": 0.54,
+    "learned_weights": 0.54,
+    "learned_residual": 0.72
+  }
+}

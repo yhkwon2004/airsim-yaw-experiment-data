@@ -1,0 +1,1560 @@
+{
+  "capture": {
+    "renderer": "AirSimNH DemoMapOptimized",
+    "version": 1,
+    "file_format": "Scene PNG stereo in one simGetImages call",
+    "cameras": [
+      "2",
+      "1"
+    ],
+    "fov_x_deg": 90.0,
+    "baseline_m": 0.25,
+    "site_offsets_m": [
+      -44,
+      -33,
+      -25,
+      110,
+      116
+    ],
+    "site_splits": [
+      "neural_external",
+      "neural_external",
+      "neural_external",
+      "neural_external",
+      "neural_external"
+    ],
+    "motion_protocol": {
+      "straight": [
+        0.0,
+        0.0
+      ],
+      "yaw_left": [
+        -1.25,
+        0.0
+      ],
+      "yaw_right": [
+        1.25,
+        0.0
+      ],
+      "lateral_left": [
+        0.0,
+        -0.17
+      ],
+      "lateral_right": [
+        0.0,
+        0.17
+      ],
+      "mixed_left": [
+        -1.05,
+        0.15
+      ],
+      "mixed_right": [
+        1.05,
+        -0.15
+      ],
+      "reversal": [
+        1.2,
+        0.0
+      ]
+    },
+    "episodes": 40,
+    "frames_per_episode": 24,
+    "vehicle_dynamics": false,
+    "confirmation": false,
+    "evaluation": false,
+    "onset_frames": [
+      4,
+      6,
+      8,
+      10,
+      12
+    ],
+    "yaw_multipliers": [
+      0.64,
+      0.87,
+      1.07,
+      1.24,
+      1.46
+    ],
+    "fwd_m_per_frame": [
+      0.18,
+      0.22,
+      0.27,
+      0.32
+    ],
+    "turn_lengths": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "external": true,
+    "pairs": 960
+  },
+  "selection": {
+    "selected": "fusion",
+    "alpha": 0.6,
+    "model_parameters": 6203,
+    "held_development_sites": [
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "comparison": {
+      "dense_median": [
+        0.9511859669686515,
+        0.10433534363801855,
+        0.27
+      ],
+      "dense_cnn_gru": [
+        0.9837663321430327,
+        0.08959442033026628,
+        0.35
+      ],
+      "sparse_median": [
+        0.9808731830604043,
+        0.1212381411318916,
+        0.5
+      ],
+      "planar": [
+        0.9609053781240521,
+        0.11592096375231524,
+        0.42
+      ],
+      "learned_weights": [
+        0.9696312639336295,
+        0.10285305291120075,
+        0.46
+      ],
+      "learned_residual": [
+        0.9780947528070559,
+        0.0959426540860462,
+        0.46
+      ],
+      "fast_gru": [
+        0.9820349289660477,
+        0.09188928771173713,
+        0.35
+      ],
+      "fusion": [
+        0.983587159254593,
+        0.08520515638152308,
+        0.5
+      ]
+    },
+    "thresholds": {
+      "dense_median": 0.27,
+      "dense_cnn_gru": 0.35,
+      "sparse_median": 0.5,
+      "planar": 0.42,
+      "learned_weights": 0.46,
+      "learned_residual": 0.46,
+      "fast_gru": 0.35,
+      "fusion": 0.5
+    },
+    "clean_validation_mae": 0.019725637510418892
+  },
+  "conditions": {
+    "clean": {
+      "dense_median": {
+        "frames": 920,
+        "confusion": [
+          [
+            658,
+            8,
+            14,
+            0
+          ],
+          [
+            1,
+            119,
+            0,
+            0
+          ],
+          [
+            17,
+            0,
+            103,
+            0
+          ]
+        ],
+        "macro_f1": 0.9344208467329927,
+        "coverage": 1.0,
+        "mae": 0.10281325834177307,
+        "penalized_mae": 0.10281325834177307,
+        "false_turns": 22,
+        "straight": 680,
+        "events": 30,
+        "detected": 30,
+        "delay_median_frames": 0.0
+      },
+      "dense_cnn_gru": {
+        "frames": 920,
+        "confusion": [
+          [
+            674,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            120,
+            0,
+            0
+          ],
+          [
+            10,
+            0,
+            110,
+            0
+          ]
+        ],
+        "macro_f1": 0.973467096649801,
+        "coverage": 1.0,
+        "mae": 0.09815260248143481,
+        "penalized_mae": 0.09815260248143481,
+        "false_turns": 6,
+        "straight": 680,
+        "events": 30,
+        "detected": 30,
+        "delay_median_frames": 0.0
+      },
+      "sparse_median": {
+        "frames": 920,
+        "confusion": [
+          [
+            675,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            120,
+            0,
+            0
+          ],
+          [
+            11,
+            0,
+            109,
+            0
+          ]
+        ],
+        "macro_f1": 0.973281290496724,
+        "coverage": 1.0,
+        "mae": 0.13672156615225906,
+        "penalized_mae": 0.13672156615225906,
+        "false_turns": 5,
+        "straight": 680,
+        "events": 30,
+        "detected": 29,
+        "delay_median_frames": 0.0
+      },
+      "planar": {
+        "frames": 920,
+        "confusion": [
+          [
+            672,
+            4,
+            4,
+            0
+          ],
+          [
+            0,
+            120,
+            0,
+            0
+          ],
+          [
+            6,
+            0,
+            114,
+            0
+          ]
+        ],
+        "macro_f1": 0.9770934907679482,
+        "coverage": 1.0,
+        "mae": 0.07697754574514294,
+        "penalized_mae": 0.07697754574514294,
+        "false_turns": 8,
+        "straight": 680,
+        "events": 30,
+        "detected": 30,
+        "delay_median_frames": 0.0
+      },
+      "learned_weights": {
+        "frames": 920,
+        "confusion": [
+          [
+            679,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            120,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            120,
+            0
+          ]
+        ],
+        "macro_f1": 0.9983715957445726,
+        "coverage": 1.0,
+        "mae": 0.0673828082153243,
+        "penalized_mae": 0.0673828082153243,
+        "false_turns": 1,
+        "straight": 680,
+        "events": 30,
+        "detected": 30,
+        "delay_median_frames": 0.0
+      },
+      "learned_residual": {
+        "frames": 920,
+        "confusion": [
+          [
+            679,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            120,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            120,
+            0
+          ]
+        ],
+        "macro_f1": 0.9983715957445726,
+        "coverage": 1.0,
+        "mae": 0.07344144727489738,
+        "penalized_mae": 0.07344144727489738,
+        "false_turns": 1,
+        "straight": 680,
+        "events": 30,
+        "detected": 30,
+        "delay_median_frames": 0.0
+      },
+      "fast_gru": {
+        "frames": 920,
+        "confusion": [
+          [
+            680,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            120,
+            0,
+            0
+          ],
+          [
+            12,
+            0,
+            108,
+            0
+          ]
+        ],
+        "macro_f1": 0.9795406884558334,
+        "coverage": 1.0,
+        "mae": 0.07620471932699063,
+        "penalized_mae": 0.07620471932699063,
+        "false_turns": 0,
+        "straight": 680,
+        "events": 30,
+        "detected": 29,
+        "delay_median_frames": 0.0
+      },
+      "fusion": {
+        "frames": 920,
+        "confusion": [
+          [
+            680,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            120,
+            0,
+            0
+          ],
+          [
+            10,
+            0,
+            110,
+            0
+          ]
+        ],
+        "macro_f1": 0.9830741563524809,
+        "coverage": 1.0,
+        "mae": 0.0673100153284663,
+        "penalized_mae": 0.0673100153284663,
+        "false_turns": 0,
+        "straight": 680,
+        "events": 30,
+        "detected": 30,
+        "delay_median_frames": 0.0
+      }
+    },
+    "hold": {
+      "dense_median": {
+        "frames": 920,
+        "confusion": [
+          [
+            644,
+            9,
+            15,
+            12
+          ],
+          [
+            5,
+            112,
+            2,
+            1
+          ],
+          [
+            17,
+            0,
+            102,
+            1
+          ]
+        ],
+        "macro_f1": 0.9133088091127828,
+        "coverage": 0.9847826086956522,
+        "mae": 0.116677367638275,
+        "penalized_mae": 0.14230496523684924,
+        "false_turns": 24,
+        "straight": 680,
+        "events": 30,
+        "detected": 30,
+        "delay_median_frames": 0.0
+      },
+      "dense_cnn_gru": {
+        "frames": 920,
+        "confusion": [
+          [
+            658,
+            9,
+            1,
+            12
+          ],
+          [
+            4,
+            113,
+            2,
+            1
+          ],
+          [
+            10,
+            0,
+            109,
+            1
+          ]
+        ],
+        "macro_f1": 0.948970750333181,
+        "coverage": 0.9847826086956522,
+        "mae": 0.11187483140022303,
+        "penalized_mae": 0.13861084295873263,
+        "false_turns": 10,
+        "straight": 680,
+        "events": 30,
+        "detected": 30,
+        "delay_median_frames": 0.0
+      },
+      "sparse_median": {
+        "frames": 920,
+        "confusion": [
+          [
+            659,
+            8,
+            1,
+            12
+          ],
+          [
+            4,
+            113,
+            2,
+            1
+          ],
+          [
+            11,
+            0,
+            108,
+            1
+          ]
+        ],
+        "macro_f1": 0.9487454611414968,
+        "coverage": 0.9847826086956522,
+        "mae": 0.1479957305341864,
+        "penalized_mae": 0.17233422795051015,
+        "false_turns": 9,
+        "straight": 680,
+        "events": 30,
+        "detected": 29,
+        "delay_median_frames": 0.0
+      },
+      "planar": {
+        "frames": 920,
+        "confusion": [
+          [
+            658,
+            6,
+            4,
+            12
+          ],
+          [
+            4,
+            113,
+            2,
+            1
+          ],
+          [
+            5,
+            0,
+            114,
+            1
+          ]
+        ],
+        "macro_f1": 0.9575308630470728,
+        "coverage": 0.9847826086956522,
+        "mae": 0.09020450682187703,
+        "penalized_mae": 0.11657668533438663,
+        "false_turns": 10,
+        "straight": 680,
+        "events": 30,
+        "detected": 30,
+        "delay_median_frames": 0.0
+      },
+      "learned_weights": {
+        "frames": 920,
+        "confusion": [
+          [
+            664,
+            3,
+            1,
+            12
+          ],
+          [
+            4,
+            113,
+            2,
+            1
+          ],
+          [
+            0,
+            0,
+            119,
+            1
+          ]
+        ],
+        "macro_f1": 0.9754204659240026,
+        "coverage": 0.9847826086956522,
+        "mae": 0.07941825642420265,
+        "penalized_mae": 0.10577571606586292,
+        "false_turns": 4,
+        "straight": 680,
+        "events": 30,
+        "detected": 30,
+        "delay_median_frames": 0.0
+      },
+      "learned_residual": {
+        "frames": 920,
+        "confusion": [
+          [
+            664,
+            3,
+            1,
+            12
+          ],
+          [
+            4,
+            113,
+            2,
+            1
+          ],
+          [
+            0,
+            0,
+            119,
+            1
+          ]
+        ],
+        "macro_f1": 0.9754204659240026,
+        "coverage": 0.9847826086956522,
+        "mae": 0.08611978190924878,
+        "penalized_mae": 0.11287845810397708,
+        "false_turns": 4,
+        "straight": 680,
+        "events": 30,
+        "detected": 30,
+        "delay_median_frames": 0.0
+      },
+      "fast_gru": {
+        "frames": 920,
+        "confusion": [
+          [
+            662,
+            4,
+            2,
+            12
+          ],
+          [
+            4,
+            113,
+            2,
+            1
+          ],
+          [
+            14,
+            0,
+            105,
+            1
+          ]
+        ],
+        "macro_f1": 0.948048825780197,
+        "coverage": 0.9847826086956522,
+        "mae": 0.09452484961717124,
+        "penalized_mae": 0.1215889143603498,
+        "false_turns": 6,
+        "straight": 680,
+        "events": 30,
+        "detected": 29,
+        "delay_median_frames": 0.0
+      },
+      "fusion": {
+        "frames": 920,
+        "confusion": [
+          [
+            664,
+            3,
+            1,
+            12
+          ],
+          [
+            4,
+            113,
+            2,
+            1
+          ],
+          [
+            10,
+            0,
+            109,
+            1
+          ]
+        ],
+        "macro_f1": 0.9583969934355855,
+        "coverage": 0.9847826086956522,
+        "mae": 0.08262112383344186,
+        "penalized_mae": 0.10960635717823035,
+        "false_turns": 4,
+        "straight": 680,
+        "events": 30,
+        "detected": 30,
+        "delay_median_frames": 0.0
+      }
+    },
+    "glare": {
+      "dense_median": {
+        "frames": 920,
+        "confusion": [
+          [
+            661,
+            8,
+            11,
+            0
+          ],
+          [
+            2,
+            118,
+            0,
+            0
+          ],
+          [
+            24,
+            0,
+            96,
+            0
+          ]
+        ],
+        "macro_f1": 0.9240819237256305,
+        "coverage": 1.0,
+        "mae": 0.11005580307349778,
+        "penalized_mae": 0.11005580307349778,
+        "false_turns": 19,
+        "straight": 680,
+        "events": 30,
+        "detected": 30,
+        "delay_median_frames": 0.0
+      },
+      "dense_cnn_gru": {
+        "frames": 920,
+        "confusion": [
+          [
+            672,
+            7,
+            1,
+            0
+          ],
+          [
+            0,
+            120,
+            0,
+            0
+          ],
+          [
+            11,
+            0,
+            109,
+            0
+          ]
+        ],
+        "macro_f1": 0.9685153891311731,
+        "coverage": 1.0,
+        "mae": 0.10345083311005514,
+        "penalized_mae": 0.10345083311005514,
+        "false_turns": 8,
+        "straight": 680,
+        "events": 30,
+        "detected": 29,
+        "delay_median_frames": 0.0
+      },
+      "sparse_median": {
+        "frames": 920,
+        "confusion": [
+          [
+            661,
+            19,
+            0,
+            0
+          ],
+          [
+            0,
+            120,
+            0,
+            0
+          ],
+          [
+            11,
+            0,
+            109,
+            0
+          ]
+        ],
+        "macro_f1": 0.952138881010228,
+        "coverage": 1.0,
+        "mae": 0.16668324010192745,
+        "penalized_mae": 0.16668324010192745,
+        "false_turns": 19,
+        "straight": 680,
+        "events": 30,
+        "detected": 29,
+        "delay_median_frames": 0.0
+      },
+      "planar": {
+        "frames": 920,
+        "confusion": [
+          [
+            651,
+            13,
+            16,
+            0
+          ],
+          [
+            0,
+            120,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            112,
+            0
+          ]
+        ],
+        "macro_f1": 0.9414032818763275,
+        "coverage": 1.0,
+        "mae": 0.10729602886682482,
+        "penalized_mae": 0.10729602886682482,
+        "false_turns": 29,
+        "straight": 680,
+        "events": 30,
+        "detected": 30,
+        "delay_median_frames": 0.0
+      },
+      "learned_weights": {
+        "frames": 920,
+        "confusion": [
+          [
+            675,
+            4,
+            1,
+            0
+          ],
+          [
+            1,
+            119,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            116,
+            0
+          ]
+        ],
+        "macro_f1": 0.9836579602409282,
+        "coverage": 1.0,
+        "mae": 0.08805094996937787,
+        "penalized_mae": 0.08805094996937787,
+        "false_turns": 5,
+        "straight": 680,
+        "events": 30,
+        "detected": 30,
+        "delay_median_frames": 0.0
+      },
+      "learned_residual": {
+        "frames": 920,
+        "confusion": [
+          [
+            671,
+            7,
+            2,
+            0
+          ],
+          [
+            0,
+            120,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            118,
+            0
+          ]
+        ],
+        "macro_f1": 0.9822877236869534,
+        "coverage": 1.0,
+        "mae": 0.08980342736974546,
+        "penalized_mae": 0.08980342736974546,
+        "false_turns": 9,
+        "straight": 680,
+        "events": 30,
+        "detected": 30,
+        "delay_median_frames": 0.0
+      },
+      "fast_gru": {
+        "frames": 920,
+        "confusion": [
+          [
+            676,
+            4,
+            0,
+            0
+          ],
+          [
+            2,
+            118,
+            0,
+            0
+          ],
+          [
+            19,
+            0,
+            101,
+            0
+          ]
+        ],
+        "macro_f1": 0.9570261168597473,
+        "coverage": 1.0,
+        "mae": 0.09122955007832012,
+        "penalized_mae": 0.09122955007832012,
+        "false_turns": 4,
+        "straight": 680,
+        "events": 30,
+        "detected": 29,
+        "delay_median_frames": 0.0
+      },
+      "fusion": {
+        "frames": 920,
+        "confusion": [
+          [
+            680,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            118,
+            0,
+            0
+          ],
+          [
+            13,
+            0,
+            107,
+            0
+          ]
+        ],
+        "macro_f1": 0.9744729417598036,
+        "coverage": 1.0,
+        "mae": 0.08123237689569673,
+        "penalized_mae": 0.08123237689569673,
+        "false_turns": 0,
+        "straight": 680,
+        "events": 30,
+        "detected": 29,
+        "delay_median_frames": 0.0
+      }
+    },
+    "blur": {
+      "dense_median": {
+        "frames": 920,
+        "confusion": [
+          [
+            653,
+            10,
+            17,
+            0
+          ],
+          [
+            12,
+            108,
+            0,
+            0
+          ],
+          [
+            30,
+            0,
+            90,
+            0
+          ]
+        ],
+        "macro_f1": 0.883444249626162,
+        "coverage": 1.0,
+        "mae": 0.13751945047289138,
+        "penalized_mae": 0.13751945047289138,
+        "false_turns": 27,
+        "straight": 680,
+        "events": 30,
+        "detected": 29,
+        "delay_median_frames": 0.0
+      },
+      "dense_cnn_gru": {
+        "frames": 920,
+        "confusion": [
+          [
+            667,
+            11,
+            2,
+            0
+          ],
+          [
+            0,
+            120,
+            0,
+            0
+          ],
+          [
+            10,
+            0,
+            110,
+            0
+          ]
+        ],
+        "macro_f1": 0.9625006694437911,
+        "coverage": 1.0,
+        "mae": 0.11043777044827023,
+        "penalized_mae": 0.11043777044827023,
+        "false_turns": 13,
+        "straight": 680,
+        "events": 30,
+        "detected": 30,
+        "delay_median_frames": 0.0
+      },
+      "sparse_median": {
+        "frames": 920,
+        "confusion": [
+          [
+            651,
+            18,
+            11,
+            0
+          ],
+          [
+            6,
+            114,
+            0,
+            0
+          ],
+          [
+            13,
+            0,
+            107,
+            0
+          ]
+        ],
+        "macro_f1": 0.9227886710239651,
+        "coverage": 1.0,
+        "mae": 0.1946219558431326,
+        "penalized_mae": 0.1946219558431326,
+        "false_turns": 29,
+        "straight": 680,
+        "events": 30,
+        "detected": 29,
+        "delay_median_frames": 0.0
+      },
+      "planar": {
+        "frames": 920,
+        "confusion": [
+          [
+            652,
+            9,
+            19,
+            0
+          ],
+          [
+            4,
+            116,
+            0,
+            0
+          ],
+          [
+            10,
+            0,
+            110,
+            0
+          ]
+        ],
+        "macro_f1": 0.933089781978182,
+        "coverage": 1.0,
+        "mae": 0.11800285922266965,
+        "penalized_mae": 0.11800285922266965,
+        "false_turns": 28,
+        "straight": 680,
+        "events": 30,
+        "detected": 30,
+        "delay_median_frames": 0.0
+      },
+      "learned_weights": {
+        "frames": 920,
+        "confusion": [
+          [
+            663,
+            7,
+            10,
+            0
+          ],
+          [
+            4,
+            116,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            117,
+            0
+          ]
+        ],
+        "macro_f1": 0.9614410511876398,
+        "coverage": 1.0,
+        "mae": 0.10504452847218039,
+        "penalized_mae": 0.10504452847218039,
+        "false_turns": 17,
+        "straight": 680,
+        "events": 30,
+        "detected": 30,
+        "delay_median_frames": 0.0
+      },
+      "learned_residual": {
+        "frames": 920,
+        "confusion": [
+          [
+            669,
+            4,
+            7,
+            0
+          ],
+          [
+            2,
+            118,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            117,
+            0
+          ]
+        ],
+        "macro_f1": 0.9741353886724341,
+        "coverage": 1.0,
+        "mae": 0.10901506624400686,
+        "penalized_mae": 0.10901506624400686,
+        "false_turns": 11,
+        "straight": 680,
+        "events": 30,
+        "detected": 30,
+        "delay_median_frames": 0.0
+      },
+      "fast_gru": {
+        "frames": 920,
+        "confusion": [
+          [
+            680,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            120,
+            0,
+            0
+          ],
+          [
+            11,
+            0,
+            109,
+            0
+          ]
+        ],
+        "macro_f1": 0.9813139082916346,
+        "coverage": 1.0,
+        "mae": 0.0778019416995491,
+        "penalized_mae": 0.0778019416995491,
+        "false_turns": 0,
+        "straight": 680,
+        "events": 30,
+        "detected": 29,
+        "delay_median_frames": 0.0
+      },
+      "fusion": {
+        "frames": 920,
+        "confusion": [
+          [
+            679,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            119,
+            0,
+            0
+          ],
+          [
+            11,
+            0,
+            109,
+            0
+          ]
+        ],
+        "macro_f1": 0.9780498674455368,
+        "coverage": 1.0,
+        "mae": 0.08665330323891819,
+        "penalized_mae": 0.08665330323891819,
+        "false_turns": 1,
+        "straight": 680,
+        "events": 30,
+        "detected": 29,
+        "delay_median_frames": 0.0
+      }
+    },
+    "mixed": {
+      "dense_median": {
+        "frames": 920,
+        "confusion": [
+          [
+            641,
+            11,
+            16,
+            12
+          ],
+          [
+            15,
+            102,
+            2,
+            1
+          ],
+          [
+            42,
+            0,
+            77,
+            1
+          ]
+        ],
+        "macro_f1": 0.8407164558601358,
+        "coverage": 0.9847826086956522,
+        "mae": 0.15761780064775238,
+        "penalized_mae": 0.18225825685039826,
+        "false_turns": 27,
+        "straight": 680,
+        "events": 30,
+        "detected": 29,
+        "delay_median_frames": 0.0
+      },
+      "dense_cnn_gru": {
+        "frames": 920,
+        "confusion": [
+          [
+            651,
+            15,
+            2,
+            12
+          ],
+          [
+            4,
+            113,
+            2,
+            1
+          ],
+          [
+            11,
+            0,
+            108,
+            1
+          ]
+        ],
+        "macro_f1": 0.9365451183721277,
+        "coverage": 0.9847826086956522,
+        "mae": 0.1318129850608284,
+        "penalized_mae": 0.15824131954157863,
+        "false_turns": 17,
+        "straight": 680,
+        "events": 30,
+        "detected": 29,
+        "delay_median_frames": 0.0
+      },
+      "sparse_median": {
+        "frames": 920,
+        "confusion": [
+          [
+            598,
+            57,
+            13,
+            12
+          ],
+          [
+            8,
+            109,
+            2,
+            1
+          ],
+          [
+            17,
+            0,
+            102,
+            1
+          ]
+        ],
+        "macro_f1": 0.8469596890378533,
+        "coverage": 0.9847826086956522,
+        "mae": 0.24769818390112716,
+        "penalized_mae": 0.2705687596028924,
+        "false_turns": 70,
+        "straight": 680,
+        "events": 30,
+        "detected": 30,
+        "delay_median_frames": 0.0
+      },
+      "planar": {
+        "frames": 920,
+        "confusion": [
+          [
+            624,
+            26,
+            18,
+            12
+          ],
+          [
+            10,
+            107,
+            2,
+            1
+          ],
+          [
+            12,
+            0,
+            107,
+            1
+          ]
+        ],
+        "macro_f1": 0.8844743446977933,
+        "coverage": 0.9847826086956522,
+        "mae": 0.16218919968463022,
+        "penalized_mae": 0.18663991968900534,
+        "false_turns": 44,
+        "straight": 680,
+        "events": 30,
+        "detected": 30,
+        "delay_median_frames": 0.0
+      },
+      "learned_weights": {
+        "frames": 920,
+        "confusion": [
+          [
+            649,
+            11,
+            8,
+            12
+          ],
+          [
+            8,
+            109,
+            2,
+            1
+          ],
+          [
+            6,
+            0,
+            113,
+            1
+          ]
+        ],
+        "macro_f1": 0.9349558039603819,
+        "coverage": 0.9847826086956522,
+        "mae": 0.15263310254854723,
+        "penalized_mae": 0.17712347937865958,
+        "false_turns": 19,
+        "straight": 680,
+        "events": 30,
+        "detected": 30,
+        "delay_median_frames": 0.0
+      },
+      "learned_residual": {
+        "frames": 920,
+        "confusion": [
+          [
+            644,
+            13,
+            11,
+            12
+          ],
+          [
+            9,
+            108,
+            2,
+            1
+          ],
+          [
+            5,
+            0,
+            114,
+            1
+          ]
+        ],
+        "macro_f1": 0.9273244251567011,
+        "coverage": 0.9847826086956522,
+        "mae": 0.1508486984969351,
+        "penalized_mae": 0.17598798662248172,
+        "false_turns": 24,
+        "straight": 680,
+        "events": 30,
+        "detected": 30,
+        "delay_median_frames": 0.0
+      },
+      "fast_gru": {
+        "frames": 920,
+        "confusion": [
+          [
+            655,
+            8,
+            5,
+            12
+          ],
+          [
+            5,
+            112,
+            2,
+            1
+          ],
+          [
+            22,
+            0,
+            97,
+            1
+          ]
+        ],
+        "macro_f1": 0.920408537864485,
+        "coverage": 0.9847826086956522,
+        "mae": 0.11546312224694884,
+        "penalized_mae": 0.14222176667848507,
+        "false_turns": 13,
+        "straight": 680,
+        "events": 30,
+        "detected": 29,
+        "delay_median_frames": 0.0
+      },
+      "fusion": {
+        "frames": 920,
+        "confusion": [
+          [
+            661,
+            6,
+            1,
+            12
+          ],
+          [
+            8,
+            109,
+            2,
+            1
+          ],
+          [
+            14,
+            0,
+            105,
+            1
+          ]
+        ],
+        "macro_f1": 0.9395438339061153,
+        "coverage": 0.9847826086956522,
+        "mae": 0.12464538790032323,
+        "penalized_mae": 0.15061577411495333,
+        "false_turns": 7,
+        "straight": 680,
+        "events": 30,
+        "detected": 29,
+        "delay_median_frames": 0.0
+      }
+    }
+  },
+  "aggregate": {
+    "dense_median": {
+      "macro_f1": 0.8991944570115408,
+      "penalized_mae": 0.13499034679508196,
+      "coverage": 0.9939130434782608,
+      "p50_ms": 22.9326,
+      "p95_ms": 29.37839,
+      "clean_p95_ms": 25.484174999999997,
+      "fixed035_f1": 0.8833358154733777,
+      "events": 150,
+      "detected": 148
+    },
+    "dense_cnn_gru": {
+      "macro_f1": 0.9579998047860148,
+      "penalized_mae": 0.12177867370801429,
+      "coverage": 0.9939130434782608,
+      "p50_ms": 24.2633,
+      "p95_ms": 30.351915,
+      "clean_p95_ms": 24.084424999999996,
+      "fixed035_f1": 0.9579998047860148,
+      "events": 150,
+      "detected": 148
+    },
+    "sparse_median": {
+      "macro_f1": 0.9287827985420535,
+      "penalized_mae": 0.18818594993014431,
+      "coverage": 0.9939130434782608,
+      "p50_ms": 5.5657499999999995,
+      "p95_ms": 8.68013,
+      "clean_p95_ms": 5.293289999999996,
+      "fixed035_f1": 0.8936089776080681,
+      "events": 150,
+      "detected": 146
+    },
+    "planar": {
+      "macro_f1": 0.9387183524734647,
+      "penalized_mae": 0.12109860777160586,
+      "coverage": 0.9939130434782608,
+      "p50_ms": 6.757099999999999,
+      "p95_ms": 10.623545000000002,
+      "clean_p95_ms": 6.416319999999999,
+      "fixed035_f1": 0.9275970502855984,
+      "events": 150,
+      "detected": 150
+    },
+    "learned_weights": {
+      "macro_f1": 0.970769375411505,
+      "penalized_mae": 0.108675496420281,
+      "coverage": 0.9939130434782608,
+      "p50_ms": 7.21185,
+      "p95_ms": 10.981425,
+      "clean_p95_ms": 7.273535,
+      "fixed035_f1": 0.9500660038272322,
+      "events": 150,
+      "detected": 150
+    },
+    "learned_residual": {
+      "macro_f1": 0.9715079198369327,
+      "penalized_mae": 0.1122252771230217,
+      "coverage": 0.9939130434782608,
+      "p50_ms": 7.11735,
+      "p95_ms": 10.827105,
+      "clean_p95_ms": 6.168139999999998,
+      "fixed035_f1": 0.9549490836726102,
+      "events": 150,
+      "detected": 150
+    },
+    "fast_gru": {
+      "macro_f1": 0.9572676154503794,
+      "penalized_mae": 0.10180937842873894,
+      "coverage": 0.9939130434782608,
+      "p50_ms": 4.46995,
+      "p95_ms": 6.369415000000002,
+      "clean_p95_ms": 3.2809899999999614,
+      "fixed035_f1": 0.9572676154503794,
+      "events": 150,
+      "detected": 145
+    },
+    "fusion": {
+      "macro_f1": 0.9667075585799043,
+      "penalized_mae": 0.09908356535125298,
+      "coverage": 0.9939130434782608,
+      "p50_ms": 12.15195,
+      "p95_ms": 17.05401,
+      "clean_p95_ms": 10.924039999999996,
+      "fixed035_f1": 0.9765046534429793,
+      "events": 150,
+      "detected": 147
+    }
+  },
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "python": "3.12.4",
+    "torch": "2.8.0+cpu",
+    "opencv": "4.12.0",
+    "threads": 1,
+    "unit": "ms per input transition"
+  },
+  "paired_vs_cnn_gru": {
+    "mae_delta": 0.022695108356761313,
+    "mae_ci": [
+      0.014053962252529858,
+      0.03238647977973435
+    ],
+    "f1_ci": [
+      -0.002624009580420683,
+      0.02636972662145707
+    ]
+  }
+}

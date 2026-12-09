@@ -1,0 +1,4 @@
+numpy==2.2.6
+opencv-python-headless==4.12.0.88
+msgpack==1.1.2
+torch==2.8.0
