@@ -1,0 +1,69 @@
+{
+  "renderer": "AirSimNH DemoMapOptimized",
+  "version": 1,
+  "file_format": "Scene PNG stereo in one simGetImages call",
+  "cameras": [
+    "2",
+    "1"
+  ],
+  "fov_x_deg": 90.0,
+  "baseline_m": 0.25,
+  "site_offsets_m": [
+    0,
+    7,
+    15,
+    22,
+    29,
+    36,
+    43,
+    53
+  ],
+  "site_splits": [
+    "train",
+    "train",
+    "train",
+    "train",
+    "validation",
+    "validation",
+    "test",
+    "test"
+  ],
+  "motion_protocol": {
+    "straight": [
+      0.0,
+      0.0
+    ],
+    "yaw_left": [
+      -1.25,
+      0.0
+    ],
+    "yaw_right": [
+      1.25,
+      0.0
+    ],
+    "lateral_left": [
+      0.0,
+      -0.17
+    ],
+    "lateral_right": [
+      0.0,
+      0.17
+    ],
+    "mixed_left": [
+      -1.05,
+      0.15
+    ],
+    "mixed_right": [
+      1.05,
+      -0.15
+    ],
+    "reversal": [
+      1.2,
+      0.0
+    ]
+  },
+  "episodes": 64,
+  "frames_per_episode": 24,
+  "vehicle_dynamics": false,
+  "pairs": 1536
+}
